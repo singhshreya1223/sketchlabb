@@ -1,7 +1,7 @@
 # SketchLab
 
 A browser-based creative design playground for composing abstract posters from gradients,
-shapes and type. Built with **plain HTML, CSS and JavaScript** — no frameworks, no build
+shapes and type. Built with **plain HTML, CSS and JavaScript** ,no frameworks, no build
 step, no dependencies to install.
 
 Open `index.html` and you land in a working editor with a finished poster on the canvas.
