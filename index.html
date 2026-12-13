@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SketchLab — Creative Design Playground</title>
+  <meta
+    name="description"
+    content="SketchLab is a browser-based creative playground for composing abstract posters from gradients, shapes and type."
+  />
+  <meta name="theme-color" content="#101014" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23A78BFA'/%3E%3Cstop offset='.5' stop-color='%23F472B6'/%3E%3Cstop offset='1' stop-color='%23FB923C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%2318181F'/%3E%3Ccircle cx='13' cy='13' r='7' fill='url(%23g)'/%3E%3Ccircle cx='20' cy='19' r='6' fill='url(%23g)' opacity='.65'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body data-panel="tools">
+  <a class="skip-link" href="#canvas">Skip to canvas</a>
+
+  <!-- Inline icon sprite: one definition, reused everywhere with <use>. -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5" /><path d="M4 12h9a6 6 0 0 1 6 6v1" /></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 7 5 5-5 5" /><path d="M20 12h-9a6 6 0 0 0-6 6v1" /></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6" /><path d="M4.6 14a8 8 0 1 0 1.5-7.4L4 10" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11" /><path d="m7.5 10.5 4.5 4.5 4.5-4.5" /><path d="M5 20h14" /></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="2.8" /></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16" /><path d="M9.6 6.8A9.7 9.7 0 0 1 12 6.5c6 0 9.5 5.5 9.5 5.5a17 17 0 0 1-2.8 3.2" /><path d="M6.2 8.3A17 17 0 0 0 2.5 12S6 17.5 12 17.5c1 0 1.9-.15 2.7-.4" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16" /><path d="M9.5 7V4.5h5V7" /><path d="m6.5 7 1 13h9l1-13" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 6.5V5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15h1" /></symbol>
+    <symbol id="i-front" viewBox="0 0 24 24"><path d="M12 20V6" /><path d="m7.5 10.5 4.5-4.5 4.5 4.5" /><path d="M5 20h14" /></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M12 4v14" /><path d="m7.5 13.5 4.5 4.5 4.5-4.5" /><path d="M5 4h14" /></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2" /></symbol>
+    <symbol id="i-triangle" viewBox="0 0 24 24"><path d="M12 4.5 20.5 19.5h-17Z" /></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 10l5.9-.8Z" /></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4.5 6.5V5h15v1.5" /><path d="M12 5v14" /><path d="M9 19h6" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3.5 19 11l-6.2 1.6L10 19Z" /></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.5 4.4 2.6 6.5 7 7-4.4.5-6.5 2.6-7 7-.5-4.4-2.6-6.5-7-7 4.4-.5 6.5-2.6 7-7Z" /></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><circle cx="8.7" cy="9.7" r="1.6" /><path d="m4.5 17 4.6-4.4 3.4 3.1 2.6-2.4 4.4 4" /></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8 4.2-8 4.2L4 8.2Z" /><path d="m4 12.4 8 4.2 8-4.2" /><path d="m4 16.6 8 4.2 8-4.2" /></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- ============================= TOP BAR ============================= -->
+    <header class="topbar">
+      <button class="brand" id="brand" type="button" aria-label="SketchLab — open Explore">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#A78BFA" />
+              <stop offset=".52" stop-color="#F472B6" />
+              <stop offset="1" stop-color="#FB923C" />
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="12" fill="#1B1B24" />
+          <circle cx="15.5" cy="16" r="8.6" fill="url(#brandGrad)" />
+          <circle cx="25" cy="23" r="7.4" fill="url(#brandGrad)" opacity=".62" />
+          <path d="M9 31c4.4-3.6 10-4.4 13.4-1.8" stroke="#67E8F9" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".85" />
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">SketchLab</span>
+          <span class="brand__tag">Design playground</span>
+        </span>
+      </button>
+
+      <nav class="topnav" aria-label="Primary">
+        <button class="topnav__link is-active" type="button" data-view="explore">Explore</button>
+        <button class="topnav__link" type="button" data-view="creations">My Creations</button>
+        <button class="topnav__link" type="button" data-view="inspiration">Inspiration</button>
+      </nav>
+
+      <div class="topbar__actions">
+        <span class="status-pill" id="save-status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>Saved locally
+        </span>
+        <button class="avatar" id="avatar" type="button" aria-label="Account and canvas stats" data-view="account">
+          <span aria-hidden="true">SL</span>
+        </button>
+        <button class="gradient-btn topbar__cta" id="btn-new-canvas" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+          New Canvas
+        </button>
+      </div>
+    </header>
+
+    <!-- ============================= WORKSPACE ============================= -->
+    <main class="workspace">
+      <!-- ------------------------- LEFT: TOOLS ------------------------- -->
+      <aside class="sidebar sidebar--tools" aria-label="Canvas tools">
+        <div class="panel-head">
+          <h2 class="panel-title">Canvas tools</h2>
+          <span class="pill">Editor</span>
+        </div>
+
+        <div class="sidebar__scroll">
+          <section class="tool-section">
+            <h3 class="section-label">Background</h3>
+            <div class="color-row">
+              <label class="color-chip color-chip--lg" data-tooltip="Pick a background colour">
+                <input type="color" id="bg-color" value="#171126" aria-label="Background colour" />
+                <span class="color-chip__swatch" id="bg-swatch"></span>
+              </label>
+              <div class="color-meta">
+                <span class="color-meta__label">Canvas fill</span>
+                <span class="color-meta__value" id="bg-value">#171126</span>
+              </div>
+            </div>
+            <div class="swatch-row" id="bg-presets" aria-label="Background colours"></div>
+          </section>
+
+          <section class="tool-section">
+            <h3 class="section-label">Gradient presets</h3>
+            <div class="gradient-grid" id="bg-gradients" aria-label="Background gradients"></div>
+          </section>
+
+          <section class="tool-section">
+            <h3 class="section-label">Shapes</h3>
+            <div class="shape-grid">
+              <button class="shape-btn" type="button" data-add="circle" data-tooltip="Add circle" aria-label="Add circle">
+                <svg class="icon" aria-hidden="true"><use href="#i-circle" /></svg>
+                <span>Circle</span>
+              </button>
+              <button class="shape-btn" type="button" data-add="rect" data-tooltip="Add square" aria-label="Add square">
+                <svg class="icon" aria-hidden="true"><use href="#i-square" /></svg>
+                <span>Square</span>
+              </button>
+              <button class="shape-btn" type="button" data-add="triangle" data-tooltip="Add triangle" aria-label="Add triangle">
+                <svg class="icon" aria-hidden="true"><use href="#i-triangle" /></svg>
+                <span>Triangle</span>
+              </button>
+              <button class="shape-btn" type="button" data-add="star" data-tooltip="Add star" aria-label="Add star">
+                <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>
+                <span>Star</span>
+              </button>
+            </div>
+            <button class="tool-btn" type="button" data-add="text" data-tooltip="Add editable text">
+              <svg class="icon" aria-hidden="true"><use href="#i-text" /></svg>
+              <span>Add text</span>
+              <svg class="icon icon--faint" aria-hidden="true"><use href="#i-plus" /></svg>
+            </button>
+          </section>
+
+          <section class="tool-section tool-section--layers">
+            <div class="layers-head">
+              <h3 class="section-label">Layers</h3>
+              <span class="pill pill--quiet" id="layer-count">0 layers</span>
+            </div>
+            <ul class="layers" id="layers"></ul>
+          </section>
+        </div>
+      </aside>
+
+      <!-- ------------------------- CENTRE: CANVAS ------------------------- -->
+      <section class="stage-column" aria-label="Canvas workspace">
+        <div class="stage" id="stage">
+          <div class="stage__glow" aria-hidden="true"></div>
+          <div class="canvas-frame" id="canvas-frame">
+            <canvas id="canvas" tabindex="0" aria-label="Design canvas. Drag elements to move them, use the corner handles to resize and the top handle to rotate."></canvas>
+          </div>
+          <p class="stage__hint">
+            <span>Drag to move</span>
+            <span aria-hidden="true">·</span>
+            <span>Shift to constrain</span>
+            <span aria-hidden="true">·</span>
+            <span>Double-click text to edit</span>
+          </p>
+        </div>
+
+        <!-- Bottom toolbar -->
+        <div class="toolbar panel" role="toolbar" aria-label="Canvas controls">
+          <div class="toolbar__group">
+            <button class="icon-btn" id="btn-undo" type="button" data-tooltip="Undo (Ctrl Z)" aria-label="Undo">
+              <svg class="icon" aria-hidden="true"><use href="#i-undo" /></svg>
+            </button>
+            <button class="icon-btn" id="btn-redo" type="button" data-tooltip="Redo (Ctrl Shift Z)" aria-label="Redo">
+              <svg class="icon" aria-hidden="true"><use href="#i-redo" /></svg>
+            </button>
+          </div>
+
+          <span class="toolbar__divider" aria-hidden="true"></span>
+
+          <div class="toolbar__group">
+            <button class="icon-btn" id="btn-zoom-out" type="button" data-tooltip="Zoom out" aria-label="Zoom out">
+              <svg class="icon" aria-hidden="true"><use href="#i-minus" /></svg>
+            </button>
+            <button class="zoom-btn" id="zoom-label" type="button" data-tooltip="Reset zoom to 100%">100%</button>
+            <button class="icon-btn" id="btn-zoom-in" type="button" data-tooltip="Zoom in" aria-label="Zoom in">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+            </button>
+          </div>
+
+          <span class="toolbar__divider" aria-hidden="true"></span>
+
+          <span class="toolbar__meta" id="toolbar-meta">2 objects · 1000 × 700</span>
+
+          <div class="toolbar__spacer"></div>
+
+          <button class="ghost-btn" id="btn-reset" type="button" data-tooltip="Restore the starting artwork">
+            <svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg>
+            <span class="btn-label">Reset</span>
+          </button>
+
+          <button class="gradient-btn gradient-btn--lg" id="btn-download" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+            <span class="btn-label">Download PNG</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ------------------------- RIGHT: PROPERTIES ------------------------- -->
+      <aside class="sidebar sidebar--props" aria-label="Properties">
+        <div class="panel-head">
+          <h2 class="panel-title">Properties</h2>
+          <span class="pill pill--quiet" id="prop-badge">Nothing selected</span>
+        </div>
+
+        <div class="sidebar__scroll">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-state__icon" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-cursor" /></svg>
+            </div>
+            <p class="empty-state__title">Nothing selected</p>
+            <p class="empty-state__text">
+              Click any element on the canvas to fine-tune its position, colour and type.
+            </p>
+            <p class="empty-state__meta">Tip: double-click a text layer to edit it.</p>
+          </div>
+
+          <form class="prop-body" id="prop-body" hidden onsubmit="return false">
+            <div class="prop-object">
+              <span class="prop-object__preview" id="prop-preview" aria-hidden="true"></span>
+              <span class="prop-object__meta">
+                <span class="prop-object__name" id="prop-name">Layer</span>
+                <span class="prop-object__type" id="prop-type">Circle</span>
+              </span>
+            </div>
+
+            <section class="prop-section">
+              <h3 class="section-label">Position &amp; size</h3>
+              <div class="field-grid">
+                <label class="field"><span>X</span><input type="number" id="prop-x" step="1" inputmode="decimal" /></label>
+                <label class="field"><span>Y</span><input type="number" id="prop-y" step="1" inputmode="decimal" /></label>
+                <label class="field"><span>W</span><input type="number" id="prop-w" step="1" min="12" inputmode="decimal" /></label>
+                <label class="field"><span>H</span><input type="number" id="prop-h" step="1" min="12" inputmode="decimal" /></label>
+              </div>
+            </section>
+
+            <section class="prop-section">
+              <div class="section-label section-label--row">
+                <span>Rotation</span>
+                <output id="prop-rot-label">0°</output>
+              </div>
+              <input class="range" type="range" id="prop-rot" min="0" max="360" step="1" value="0" aria-label="Rotation" />
+            </section>
+
+            <section class="prop-section">
+              <div class="section-label section-label--row">
+                <span>Opacity</span>
+                <output id="prop-opacity-label">100%</output>
+              </div>
+              <input class="range" type="range" id="prop-opacity" min="0" max="100" step="1" value="100" aria-label="Opacity" />
+
+              <div class="color-row color-row--tight">
+                <label class="color-chip" data-tooltip="Custom colour">
+                  <input type="color" id="prop-color" value="#A78BFA" aria-label="Object colour" />
+                  <span class="color-chip__swatch" id="prop-color-swatch"></span>
+                </label>
+                <div class="swatch-row" id="prop-swatches" aria-label="Accent colours"></div>
+              </div>
+
+              <p class="micro-label">Gradient fill</p>
+              <div class="gradient-grid" id="prop-gradients" aria-label="Gradient fills"></div>
+            </section>
+
+            <section class="prop-section" id="group-text" hidden>
+              <h3 class="section-label">Typography</h3>
+              <label class="field field--stack">
+                <span>Content</span>
+                <textarea id="prop-text" rows="2" spellcheck="false"></textarea>
+              </label>
+              <div class="field-grid">
+                <label class="field field--stack">
+                  <span>Font</span>
+                  <select id="prop-font">
+                    <option value="Sora">Sora</option>
+                    <option value="Inter">Inter</option>
+                    <option value="Instrument Serif">Instrument Serif</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Courier New">Courier New</option>
+                  </select>
+                </label>
+                <label class="field field--stack">
+                  <span>Weight</span>
+                  <select id="prop-weight">
+                    <option value="400">Regular</option>
+                    <option value="500">Medium</option>
+                    <option value="600">Semibold</option>
+                    <option value="700">Bold</option>
+                    <option value="800">Extra bold</option>
+                  </select>
+                </label>
+                <label class="field"><span>Size</span><input type="number" id="prop-size" min="6" max="400" step="1" /></label>
+                <label class="field"><span>Tracking</span><input type="number" id="prop-spacing" min="-10" max="60" step="1" /></label>
+              </div>
+            </section>
+
+            <section class="prop-section">
+              <h3 class="section-label">Actions</h3>
+              <div class="action-grid">
+                <button class="action-btn" type="button" id="btn-duplicate" data-tooltip="Duplicate (Ctrl D)">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                  Duplicate
+                </button>
+                <button class="action-btn" type="button" id="btn-front" data-tooltip="Bring to front">
+                  <svg class="icon" aria-hidden="true"><use href="#i-front" /></svg>
+                  Front
+                </button>
+                <button class="action-btn" type="button" id="btn-back" data-tooltip="Send to back">
+                  <svg class="icon" aria-hidden="true"><use href="#i-back" /></svg>
+                  Back
+                </button>
+                <button class="action-btn action-btn--danger" type="button" id="btn-delete" data-tooltip="Delete (Del)">
+                  <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+                  Delete
+                </button>
+              </div>
+            </section>
+          </form>
+        </div>
+      </aside>
+
+      <!-- Mobile panel switcher -->
+      <div class="mobile-tabs" role="tablist" aria-label="Editing panels">
+        <button class="mobile-tab is-active" type="button" role="tab" data-tab="tools" aria-selected="true">Tools</button>
+        <button class="mobile-tab" type="button" role="tab" data-tab="props" aria-selected="false">Properties</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================= MODAL ============================= -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal__head">
+        <div>
+          <h2 class="modal__title" id="modal-title">Title</h2>
+          <p class="modal__sub" id="modal-sub"></p>
+        </div>
+        <button class="icon-btn" type="button" data-close aria-label="Close dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </header>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/artwork.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
